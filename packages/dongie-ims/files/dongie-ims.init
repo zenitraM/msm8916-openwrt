@@ -48,11 +48,16 @@ start_service() {
 		-mode-file "$mode_file" \
 		-voicemail-file "$state_dir/ims-voicemail.json" \
 		-greeting "$state_dir/ims-greeting.wav" \
+		-sip-file "$state_dir/ims-sip.json" \
 		-on-call "$on_call" \
 		-log-level "$log_level"
 
+	if [ -n "$carriers" ]; then
+		procd_append_param command -carriers "$carriers"
+	elif [ -f "$state_dir/carriers.json" ]; then
+		procd_append_param command -carriers "$state_dir/carriers.json"
+	fi
 	[ -n "$imei" ] && procd_append_param command -imei "$imei"
-	[ -n "$carriers" ] && procd_append_param command -carriers "$carriers"
 	[ -n "$disable_sims" ] && procd_append_param command -disable-sims "$disable_sims"
 
 	procd_set_param env GOMEMLIMIT=40MiB GOGC=50

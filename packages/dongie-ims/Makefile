@@ -9,12 +9,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=dongie-ims
-PKG_VERSION:=0.3.0
+PKG_VERSION:=0.4.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/derpyspike/dongie-ims/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=582a2dc046c541e7bfa00a15810c3777340a5c4028b4524d8c9de067d7b5931d
+PKG_HASH:=fcdfc5759b55eeff3106b9f5f977c7e6d8a9e3d0cf6ca742ea334bc2d6ac6216
 
 PKG_MAINTAINER:=Alejandro Martinez <zen@itram.es>
 PKG_LICENSE:=GPL-3.0-only
@@ -67,10 +67,11 @@ define Build/Compile
 endef
 
 define Package/dongie-ims/install
-	$(INSTALL_DIR) $(1)/usr/sbin $(1)/etc/init.d $(1)/etc/config $(1)/etc/dongie-ims
+	$(INSTALL_DIR) $(1)/usr/sbin $(1)/etc/init.d $(1)/etc/config $(1)/etc/dongie-ims $(1)/usr/share/dongie-ims
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/dongie-ims $(1)/usr/sbin/dongie-ims
 	$(INSTALL_BIN) ./files/dongie-ims.init $(1)/etc/init.d/dongie-ims
 	$(INSTALL_CONF) ./files/dongie-ims.config $(1)/etc/config/dongie-ims
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/carriers.json $(1)/usr/share/dongie-ims/carriers.json
 endef
 
 $(eval $(call BuildPackage,dongie-ims))
